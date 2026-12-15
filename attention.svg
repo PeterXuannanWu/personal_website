@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f1e7d5"/>
+<g fill="none" stroke="#292c2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="108" cy="152" r="67" fill="#fffbef" stroke="none"/>
+<circle cx="108" cy="152" r="12" fill="#a33e28" stroke="none"/>
+<path stroke="#a33e28" d="M85 131q-16 21 0 42m46-42q16 21 0 42M72 120q-25 32 0 64m72-64q25 32 0 64"/>
+<path id="cat" fill="#dc9867" d="M266 155l5-61 31 24q18-5 36 0l31-24 5 61q10 57-54 57t-54-57Z"/>
+<path d="M297 151v10m46-10v10m-28 14h10l-5 5zM281 173l-27-5m27 17-26 6m104-18 27-5m-27 17 26 6"/>
+<path stroke="#a33e28" d="M195 152h38l-12-12m12 12-12 12m184-12h38l-12-12m12 12-12 12"/>
+<rect x="470" y="93" width="124" height="124" rx="18" fill="#fffbef"/>
+<use href="#cat" transform="translate(308 47) scale(.7)"/>
+<path fill="#a33e28" stroke="none" d="M588 52q2 27 27 29-25 2-27 29-3-27-27-29 24-2 27-29"/>
+</g>
+<g font-family="Georgia,serif" font-size="32" text-anchor="middle" fill="#292c2b">
+<text x="108" y="280">Cue</text><text x="320" y="280">Gaze</text><text x="532" y="280">Capture</text>
+</g></svg>

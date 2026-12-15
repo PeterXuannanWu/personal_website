@@ -64,14 +64,190 @@
 <a class="more" href="photography.html">View photographs →</a></div>
 </article>
 </section>
-<section id="other" hidden><h2>Other Work</h2>
+<section id="other"><h2>Other Work</h2>
 <div class="other-grid">
-<article><small>Creative</small><h3>Coming soon</h3></article>
-<article><small>Code</small><h3>Coming soon</h3></article>
-<article><small>Creative</small><h3>Coming soon</h3></article>
-<article><small>Code</small><h3>Coming soon</h3></article>
-<article><small>Creative</small><h3>Coming soon</h3></article>
-<article><small>Code</small><h3>Coming soon</h3></article>
+<details class="tile agent-demo camera-preview">
+<summary>
+<img src="detection.jpg" alt="">
+<small>Computer vision · Motorola · 2025</small>
+<span class="tile-title">Intelligent Viewfinder</span>
+</summary>
+<div class="tile-info">
+<div class="preview-design">
+<div>
+<strong>Proposed two-step design</strong>
+<p><strong>1. Detect on the phone.</strong> A lightweight YOLO model draws boxes around objects in the live preview. Press and hold to select a box, resize it, or mark something the detector missed.</p>
+<p><strong>2. Explain in the cloud.</strong> Tap “Learn more” to send the selected region and the full preview frame to a cloud-based multimodal model. It uses the surrounding scene to describe the object and returns a caption to the viewfinder.</p>
+</div>
+<figure>
+<video controls playsinline preload="none" poster="detection.jpg" src="detection.mp4" aria-label="Camera preview labeling a cup and a plush toy"></video>
+<figcaption>On-device prototype · Live labels for a cup and a plush toy</figcaption>
+</figure>
+</div>
+<details class="preview-notes"><summary>On-device implementation</summary>
+<p>I retrained YOLO11n for live preview, grouping labels like “fork” and “spoon” under “utensil.” I wrote a wrapper that connected the detector to the main camera’s algorithm-selection state machine. The controller converted preview frames to RGB and translated raw predictions into boxes and labels. Processing took about 50 ms per frame, including 20 ms for inference.</p>
+</details>
+</div>
+</details>
+<details class="tile agent-demo smart-attention">
+<summary>
+<img src="attention.svg" alt="A cue draws a cat’s gaze toward the camera before capture">
+<small>Camera concept · Motorola · 2025</small>
+<span class="tile-title">Smart Attention System</span>
+</summary>
+<div class="tile-info">
+<p>By the time you tap the shutter, a pet or baby may already be looking away. Our team pursued a patent for a camera system that draws the subject’s attention and times the shot for eye contact.</p>
+<strong>How it works · Momo the Cat</strong>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<g id="momo-face" stroke="#302923" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#e99a5d" d="M-53 0L-49-57 -20-35Q0-40 20-35L49-57 53 0C66 65-66 65-53 0Z"/>
+<path fill="#a95237" stroke="none" d="M-44-45l16 13-17 9M44-45L28-32l17 9M-15-35l7 12-1-13M-4-36l4 17 4-17M15-35L8-23l1-13"/>
+<ellipse cy="22" rx="29" ry="19" fill="#fff3dc" stroke="none"/>
+<path fill="none" d="M0 15v6q-6 9-13 2M0 21q6 9 13 2M-35 15l-26-4m26 12-25 5M35 15l26-4m-26 12 25 5"/>
+<path d="M-5 13h10l-5 5z"/>
+<g fill="#fffdf8"><circle cx="-21" r="11"/><circle cx="21" r="11"/></g>
+</g>
+<g id="momo-eyes" fill="#302923">
+<circle cx="-21" r="7"/><circle cx="21" r="7"/>
+<g fill="white"><circle cx="-23" cy="-2" r="2"/><circle cx="19" cy="-2" r="2"/></g>
+</g>
+</defs>
+</svg>
+<ol class="momo-steps">
+<li>
+<svg viewBox="0 0 260 170" role="img" aria-label="A brief flash beside the rear camera draws Momo’s attention">
+<use href="#momo-face" x="180" y="92"/><use href="#momo-eyes" x="185" y="92"/>
+<rect x="20" y="34" width="62" height="108" rx="11" fill="#302923"/>
+<circle cx="37" cy="54" r="10" fill="#9eb5ae"/><circle cx="37" cy="54" r="6" fill="#182328"/>
+<path d="M66 31L70 49 88 54 70 59 66 77 62 59 48 54 62 49Z" fill="#fffce7" stroke="#eaa139" stroke-width="2"/>
+<path d="M82 38l10-10m3 26h13M82 70l10 10" fill="none" stroke="#a33e28" stroke-width="4" stroke-linecap="round"/>
+</svg>
+<strong>1. Draw attention</strong>
+Brief flashes catch Momo’s attention. Phones with a rear display can show a short animation instead.
+</li>
+<li>
+<svg viewBox="0 0 260 170" role="img" aria-label="Momo looks straight into the lens with both eyes inside the focus guides">
+<use href="#momo-face" x="130" y="91"/><use href="#momo-eyes" x="130" y="91"/>
+<path d="M78 21H48v30m134-30h30v30M78 149H48v-30m134 30h30v-30" fill="none" stroke="#386955" stroke-width="4"/>
+<rect x="90" y="73" width="80" height="36" rx="9" fill="none" stroke="#386955" stroke-width="2" stroke-dasharray="5 3"/>
+</svg>
+<strong>2. Check for eye contact</strong>
+When Momo looks toward the lens, the phone stops the cue.
+</li>
+<li>
+<svg viewBox="0 0 260 170" role="img" aria-label="Three burst photos with the direct gaze portrait selected">
+<g id="momo-print">
+<rect x="-62" y="-64" width="124" height="132" rx="5" fill="#fffdf8" stroke="#796b59"/>
+<rect x="-54" y="-56" width="108" height="108" fill="#ded4be"/>
+<g transform="scale(.83)"><use href="#momo-face"/><use href="#momo-eyes"/></g>
+</g>
+<use href="#momo-print" transform="translate(87 86) rotate(-12)"/>
+<use href="#momo-print" transform="translate(173 86) rotate(12)"/>
+<use href="#momo-print" x="130" y="84"/>
+<circle cx="190" cy="32" r="17" fill="#386955"/>
+<path d="M182 32l6 6 11-13" fill="none" stroke="white" stroke-width="4"/>
+</svg>
+<strong>3. Pick the shot</strong>
+The camera captures a short burst and ranks the photos by eye contact.
+</li>
+</ol>
+</div>
+</details>
+<details class="tile agent-demo">
+<summary>
+<img loading="lazy" src="hackaway.jpg" alt="">
+<small>Wearables · Hackathon · 2026</small>
+<span class="tile-title">Smart Glasses Collision Alert</span>
+</summary>
+<div class="tile-info">
+<video controls playsinline preload="none" poster="hackaway.jpg" src="hackaway-edited.mp4" aria-label="Smart glasses collision alert prototype demo"></video>
+<p>The prototype pairs smart glasses with a phone to warn people about obstacles while they walk and look at their screen. The phone estimates distance from the glasses’ camera feed and alerts the wearer with sound and an on-screen warning.</p>
+<p>The prototype focuses on stationary obstacles, like walls and people standing in the way.</p>
+</div>
+</details>
+<details class="tile agent-demo">
+<summary>
+<img loading="lazy" src="editing-demo.jpg" alt="">
+<small>AI · 31-second concept demo · 2026</small>
+<span class="tile-title">Expert-Guided Photo Editing</span>
+</summary>
+<div class="tile-info">
+<video controls playsinline preload="none" poster="editing-demo.jpg" src="editing-demo.mp4" aria-label="Concept demo of the agent warming a sunset while keeping street shadows cool"></video>
+<p>I built this prototype to explore how a photo editor can explain its choices. In this concept demo, each expert gets a specific prompt, identifies a clue in the photo and explains its decision. The light and tone expert brings out the cars, the color expert warms the frame slightly, and the split-tone expert adds amber to the sky and blue to the shaded street.</p>
+<a class="more" href="https://github.com/PeterXuannanWu/photo_editing_agent">Explore the code ↗</a></div>
+</details>
+<details class="tile">
+<summary>
+<img class="game-title" loading="lazy" src="death-of-a-deal.png" alt="">
+<small>Game development · Cornell · 2024</small>
+<span class="tile-title"><cite>Death of a Deal</cite></span>
+</summary>
+<div class="tile-info"><p>In our platformer, you play a statue trying to scare off a buyer without being caught moving. I built menu controls, fixed the camera at the end of the game and added music across levels.</p>
+<a class="more" href="https://github.com/zachseidner1/death-of-a-deal">Explore the code ↗</a></div>
+</details>
+<details class="tile">
+<summary>
+<img loading="lazy" src="702895814.jpg" alt="">
+<small>Short film · Emory · 2022</small>
+<span class="tile-title"><cite>The Departure at 6:30 PM</cite></span>
+</summary>
+<div class="tile-info"><p>I made this short as the final project of my first year at Emory University.</p>
+<a class="more" href="https://vimeo.com/702895814">Watch on Vimeo ↗</a></div>
+</details>
+<details class="tile">
+<summary>
+<img loading="lazy" src="692419393.jpg" alt="">
+<small>Film · Filmmaker statement · 2022</small>
+<span class="tile-title"><cite>Capturing the Moment</cite></span>
+</summary>
+<div class="tile-info"><p>I made this film to put my approach to filmmaking into words and images. The ideas in it still guide what I look for behind the camera.</p>
+<a class="more" href="https://vimeo.com/692419393">Watch on Vimeo ↗</a></div>
+</details>
+<details class="tile" id="babee">
+<summary>
+<svg viewBox="0 0 480 270" width="480" height="270" aria-hidden="true">
+<defs>
+<linearGradient id="twilight" x2="1" y2="1">
+<stop stop-color="#172642"/><stop offset=".58" stop-color="#493854"/><stop offset="1" stop-color="#b75e65"/>
+</linearGradient>
+</defs>
+<rect width="480" height="270" fill="url(#twilight)"/>
+<g fill="none" stroke="#ffdfba" stroke-width="3" stroke-linecap="round">
+<path d="M46 72V49Q46 37 58 37H81 M399 37H422Q434 37 434 49V72 M46 198V221Q46 233 58 233H81 M399 233H422Q434 233 434 221V198"/>
+<circle cx="240" cy="135" r="91" opacity=".18"/>
+<circle cx="240" cy="135" r="77" opacity=".5"/>
+</g>
+<path fill="#ffdfba" d="M238 77a59 59 0 1 0 61 68Q232 161 238 77"/>
+<path fill="#50364a" d="M198 146q10 11 20 0" stroke="#50364a" stroke-width="4" stroke-linecap="round"/>
+<circle cx="200" cy="158" r="6" fill="#ee9680"/>
+<g fill="#fff1cd">
+<path id="glint" d="M275 80Q277 104 296 106Q277 108 275 132Q273 108 254 106Q273 104 275 80"/>
+<use href="#glint" transform="translate(-25 52) scale(.52)"/>
+<use href="#glint" transform="translate(240 110) scale(.42)"/>
+<circle cx="128" cy="165" r="3"/><circle cx="354" cy="79" r="3"/>
+</g>
+</svg>
+<small>Motorola · Internal hackathon 2025</small>
+<span class="tile-title">Babee — AI Baby Monitor</span>
+</summary>
+<div class="tile-info">
+<video controls playsinline preload="none" poster="babee-demo.jpg" src="babee-demo.mp4" aria-label="Babee concept demo showing camera scenes, agent responses and watch and speaker examples"></video>
+<p>Our team imagined a baby monitor built into the phone’s camera app. I built the agent mockup to explore when a camera should interrupt a parent.</p>
+<p>The agent reads a snapshot alongside an expression label, describes what it sees and explains why it chose one action.</p>
+<label for="babee-scene">Explore a sample scene</label>
+<select id="babee-scene">
+<option value="save">Smiling at a mobile</option>
+<option value="story">Awake and fidgeting</option>
+<option value="alert">Crying with eyes shut</option>
+</select>
+<div aria-live="polite">
+<p data-scene="save"><strong>Save a photo</strong>The baby smiles at the mobile. I’d save the moment for the family journal without interrupting the parent.</p>
+<p data-scene="story" hidden><strong>Suggest a story with music</strong>The baby is awake and looks restless. I’d suggest a short story with soft music to hold their attention.</p>
+<p data-scene="alert" hidden><strong>Alert the parent’s watch</strong>The baby is crying with eyes squeezed shut. I’d ask the parent to check in rather than guess what’s wrong.</p>
+</div>
+</div>
+</details>
 </div></section>
 <section id="resume"><h2>Experience &amp; education</h2>
 <div class="row"><time>Jan 2025 – Present</time><span>Motorola Mobility · Software Engineer</span></div>
@@ -81,4 +257,21 @@
 <div class="row"><time>Aug 2022 – Dec 2024</time><span>Cornell University · B.A. in Computer Science · Film minor</span></div></section></main>
 <footer id="contact"><a href="mailto:shinelandwu@gmail.com">shinelandwu@gmail.com ↗</a><a href="#top">Back to top ↑</a></footer>
 
+<script>
+const scenePicker = document.querySelector('#babee-scene');
+function showBabeeScene() {
+  document.querySelectorAll('#babee [data-scene]').forEach(scene => {
+    scene.hidden = scene.dataset.scene !== scenePicker.value;
+  });
+}
+scenePicker.addEventListener('change', showBabeeScene);
+showBabeeScene();
+
+document.querySelectorAll('.tile video').forEach(video => {
+  const tile = video.closest('details');
+  tile.addEventListener('toggle', () => {
+    if (!tile.open) video.pause();
+  });
+});
+</script>
 </body></html>
