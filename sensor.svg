@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420">
+<title>One RAW capture processed with three tuning files</title>
+<rect width="800" height="420" fill="#f1efe8"/><defs>
+<g id="scene">
+<rect width="216" height="144" fill="#bed9df"/>
+<circle cx="162" cy="36" r="21" fill="#e9713e"/>
+<path fill="#678798" d="M0 95 72 24 148 96 186 66 216 90V108H0Z"/>
+<path fill="#fff9e7" d="M42 54 72 24 102 53 80 44 70 54 62 46Z"/>
+<path fill="#254953" d="M0 72 84 110 129 91 156 98 216 70V115H0Z"/>
+<path fill="#77acb7" d="M0 111H216V144H0Z"/>
+<path stroke="#fff3d9" stroke-width="3" d="M142 117h40m-31 7h24m-19 7h11"/>
+</g>
+<pattern id="bayer" width="24" height="24" patternUnits="userSpaceOnUse">
+<path fill="#ff5555" d="M0 0h12v12H0Z"/><path fill="#55ff55" d="M12 0h12v12H12ZM0 12h12v12H0Z"/><path fill="#5555ff" d="M12 12h12v12H12Z"/>
+</pattern>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M12 0H0V12" fill="none" stroke="#fff" stroke-width="1.6"/></pattern>
+<filter id="warm" color-interpolation-filters="sRGB"><feColorMatrix values="1.12 0 0 0 .04 0 .94 0 0 0 0 0 .74 0 0 0 0 0 1 0"/></filter>
+<filter id="cool" color-interpolation-filters="sRGB"><feColorMatrix values=".72 0 0 0 0 0 .97 0 0 0 0 0 1.15 0 .04 0 0 0 1 0"/></filter>
+<path id="arrow" d="M0 0h52m-8-8 8 8-8 8"/>
+</defs>
+<g font-family="Arial,sans-serif" font-size="23" text-anchor="middle" fill="#25241f">
+<text x="134" y="42">RAW capture</text><text x="419" y="42">Processing</text><text x="688" y="42">Photo</text>
+<g transform="translate(26 164)" style="isolation:isolate"><use href="#scene"/><rect width="216" height="144" fill="url(#bayer)" style="mix-blend-mode:multiply"/><rect width="216" height="144" fill="url(#grid)"/></g>
+<g stroke="#a33e28" stroke-width="2" fill="none">
+<path d="M242 236H271V116M271 236V356"/>
+<use href="#arrow" x="271" y="116"/><use href="#arrow" x="520" y="116"/>
+<use href="#arrow" x="271" y="236"/><use href="#arrow" x="520" y="236"/>
+<use href="#arrow" x="271" y="356"/><use href="#arrow" x="520" y="356"/>
+</g>
+<g transform="translate(0 116)">
+<rect x="332" y="-43" width="178" height="86" fill="#fbfaf6" stroke="#cbc7bb"/>
+<text x="421" y="-9" fill="#a33e28" font-size="19">Tuning file A</text>
+<text x="421" y="22">Warm</text>
+<g transform="translate(607 -54) scale(.75)"><use href="#scene" filter="url(#warm)"/></g></g>
+<g transform="translate(0 236)">
+<rect x="332" y="-43" width="178" height="86" fill="#fbfaf6" stroke="#cbc7bb"/>
+<text x="421" y="-9" fill="#a33e28" font-size="19">Tuning file B</text>
+<text x="421" y="22">Neutral</text>
+<g transform="translate(607 -54) scale(.75)"><use href="#scene" /></g></g>
+<g transform="translate(0 356)">
+<rect x="332" y="-43" width="178" height="86" fill="#fbfaf6" stroke="#cbc7bb"/>
+<text x="421" y="-9" fill="#a33e28" font-size="19">Tuning file C</text>
+<text x="421" y="22">Cool</text>
+<g transform="translate(607 -54) scale(.75)"><use href="#scene" filter="url(#cool)"/></g></g>
+</g></svg>

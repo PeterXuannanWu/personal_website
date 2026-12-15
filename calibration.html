@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Color Tuning Tools · Xuannan Wu</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav><a href="index.html#work">Work</a><a href="index.html#creative">Film</a><a href="photography.html">Photography</a><a href="index.html#about">About</a></nav></header>
+<main>
+<article class="story">
+<a href="index.html#work">← Selected work</a>
+<h1>Camera Color Tuning Tools</h1><small>Color science · Motorola</small>
+<p class="lead">I built two desktop tools for Motorola’s camera tuning pipeline. The <a href="#ccm">CCM Tool</a> matches the camera’s overall color response to a reference. The <a href="#lut">2D LUT Tool</a> lets engineers refine individual color ranges, like the oranges in a sunset.</p>
+<p>Each tool targets a different block in the camera’s image signal processor (ISP). I built both with Python, PyQt5 and NumPy so engineers could preview changes on a desktop before testing them on a phone.</p>
+<h2 id="ccm">CCM Tool</h2>
+<p>The color correction matrix (CCM) block mixes the red, green and blue channels of every pixel using the same 3×3 matrix. Changing one coefficient can improve a red patch while shifting several other colors. The challenge is finding a matrix that works across the whole chart.</p>
+<p>A colleague and I developed a method to fit the matrix from a RAW photo of a ColorChecker. Engineers use the six neutral patches to set white balance and exposure, then match the 18 colored patches to published values or a reference camera.</p>
+<p>I implemented <strong>adaptive gradient descent (AdaGrad)</strong> to automate the adjustments a tuner makes by hand. The solver checks the color error, adjusts the matrix and checks again. It uses each coefficient’s past gradients to decide how far to move it next.</p>
+<section class="experiment" hidden id="fit">
+<h3>Watch the CCM converge on a reference</h3>
+<div class="photos">
+<div><b>Current</b><div class="locator"><canvas id="currentChart" width="610" height="410" aria-label="Macbeth chart with the current CCM applied"></canvas><div class="region"></div></div>Patch 15 · Red<canvas id="preview" width="200" height="94" aria-label="Current patch 15"></canvas></div>
+<div><b>Reference</b><div class="locator"><canvas id="referenceChart" width="610" height="410" aria-label="Reference Macbeth chart"></canvas><div class="region"></div></div>Patch 15 · Red<canvas id="reference" width="200" height="94" aria-label="Target patch 15"></canvas></div></div>
+<div class="demoControls"><button id="runFit" type="button">▶ Play</button><div><label for="tuning">Adjust the matrix <output id="step" for="tuning"></output></label>
+<input id="tuning" type="range" min="0" max="30" value="0"></div></div>
+<div class="workspace">
+<div>Color correction matrix
+<table id="matrixTable" aria-label="Current color correction matrix"><thead><tr><th></th><th>Red</th><th>Green</th><th>Blue</th></tr></thead>
+<tbody><tr><th scope="row">Red</th><td></td><td></td><td></td></tr><tr><th scope="row">Green</th><td></td><td></td><td></td></tr><tr><th scope="row">Blue</th><td></td><td></td><td></td></tr></tbody></table>
+<div class="key"><span class="up">Increased</span> <span class="down">Decreased</span></div></div>
+<div>Loss · <b id="loss"></b><svg id="map" viewBox="0 0 300 142" role="img" aria-label="Mean squared RGB error over 30 steps. Lower means a closer match."></svg></div>
+</div>
+<div class="note">Follow the outlined red patch as the matrix changes. This simulation swaps red and blue to make the correction easy to see. The loss tracks RGB error across all 18 colored patches. In the desktop tool, engineers can also fit the matrix in CIELAB to account for how people perceive color differences.</div>
+</section>
+<details><summary>View the CCM Tool interface</summary>
+<figure><a href="calibration.png"><img src="calibration.png" alt="Tuning Tool showing RAW ColorChecker samples and RGB measurements"></a><figcaption><a href="calibration.png">Open full screenshot ↗</a></figcaption></figure></details>
+<h2 id="lut">2D LUT Tool</h2>
+<p>Once the overall color match looks right, an engineer might still want a warmer sunset or greener foliage. The 2D lookup table (LUT) block adjusts hue and saturation for selected color ranges. Its two dimensions are the input hue and saturation.</p>
+<p>I mapped the table’s 384 control points onto a color wheel. Engineers drag a point around the wheel to shift hue or outward to increase saturation. The tool smooths the change across nearby colors while keeping pinned points fixed.</p>
+<p><strong>Revising a previous tune.</strong> When a test photo already includes a LUT, applying a replacement on top can double the correction. I added an inverse simulation that uses the previous LUT from the tuning history to estimate the colors before that block ran. Engineers can then preview a replacement on that estimate.</p>
+<section class="experiment" id="undo" hidden>
+<h3>Undo a previous LUT</h3>
+<div class="photos"><div>Original<img id="lake" alt="Mountain lake with pines and a canoe at sunset"></div>
+<div>Warm LUT applied<canvas id="warm" aria-label="Fixed warm version of the lake photo"></canvas></div>
+<div><span id="stage">Inverse · 0 passes</span><div class="transition"><canvas id="after" aria-label="Photo with a warm cast that recedes with each inverse pass"></canvas><canvas id="blend" aria-hidden="true"></canvas></div></div></div>
+<div class="demoControls"><button id="runInverse">▶ Play inverse</button><div><label for="passes">Inverse passes <output id="passCount" for="passes">0</output></label>
+<input type="range" min="0" max="24" value="0" id="passes"></div></div>
+<div>Play the inverse and watch the water below the canoe. The lower image starts with the warm LUT applied and gradually approaches the original on the left.</div>
+<details class="inverse-note"><summary>How each inverse pass works</summary>
+<div>This simplified demo uses a separate warm curve for each RGB channel. It starts with the recorded photo and works backward.</div>
+<div class="inverse-formula" role="math" aria-label="Next estimate equals the current estimate minus the predicted warm value minus the observed warm value, divided by the product of the local LUT slope and the number of passes remaining.">
+<span>x<sub>next</sub> = x −</span>
+<span class="fraction"><span>F(x) − y</span><span>F′(x) × n</span></span>
+</div>
+<div>In each pass, <i>x</i> is the current estimate and <i>y</i> is the recorded warm value.</div>
+<ol>
+<li><b>Measure the error.</b> Apply the warm LUT to predict <i>F(x)</i>, then subtract <i>y</i>.</li>
+<li><b>Estimate the correction.</b> Divide the error by the local slope <i>F′(x)</i>. If the prediction is 6 units too high and the slope is 2, lower the input by about 3 units for a full correction.</li>
+<li><b>Take a smaller step.</b> Divide that correction by <i>n</i>, the number of passes left including this one. With 3 passes left, subtract 1 unit and use the new estimate for the next pass.</li>
+</ol>
+<div>The original photo on the left is only for comparison. The calculation uses the warm photo and the LUT that produced it.</div>
+</details>
+</section>
+<p><strong>Merging incremental LUTs.</strong> Engineers can save one table for sunset colors and another for foliage. The tool adds the hue and saturation offsets at corresponding control points, giving the ISP a single table that carries both edits.</p>
+<section class="experiment" id="merge" hidden>
+<h3>Merge the sky and foliage adjustments</h3>
+<div class="actions" id="choices"><button>Original</button><button>Sky only</button><button>Trees only</button><button>Merge both</button></div>
+<div class="transition"><canvas id="scene" aria-label="Lake photo with selectable sky and tree adjustments"></canvas><canvas id="prior" aria-hidden="true"></canvas><strong id="viewName"></strong><span class="focus sky"></span><span class="focus trees"></span></div>
+<div class="diagrams">
+<div>Sky LUT<canvas id="skyGrid" width="300" height="300" aria-label="Warm corrections in bright tones"></canvas></div>
+<b>+</b><div>Tree LUT<canvas id="treeGrid" width="300" height="300" aria-label="Green corrections in dark tones"></canvas></div>
+<b>=</b><div>Merged LUT<canvas id="bothGrid" width="300" height="300" aria-label="Combined warm and green corrections"></canvas></div></div>
+<div class="key">These simplified wheels show where each edit applies. Bright tones sit near the rim and shadows near the center.</div>
+<button id="play">▶ Play merge</button>
+<div id="caption" aria-live="polite"></div>
+</section>
+<details><summary>View the 2D LUT Tool interface</summary>
+<figure>
+<a href="2d-lut.png"><img src="2d-lut.png" alt="2D LUT editor with a grid of control points across the color wheel and numeric hue and saturation controls"></a>
+<figcaption><a href="2d-lut.png">Open full screenshot ↗</a></figcaption>
+</figure></details>
+<script src="lake-preview.js"></script>
+<script src="color.js"></script>
+<a href="photo-director.html">Next · Moto Photo Director →</a>
+</article></main>
+<footer id="contact"><a href="mailto:shinelandwu@gmail.com">shinelandwu@gmail.com ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>

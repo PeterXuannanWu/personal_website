@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>On-Device Camera Simulation · Xuannan Wu</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.pipeline{
+  --gap:13px;
+  --ground:#f1efe8;
+  background:var(--ground);
+  padding:16px;
+  color:#45433e;
+  font:16px/1.3 Arial,sans-serif;
+  text-align:center;
+  scroll-margin-top:18px;
+}
+.sim-tool{
+  border:2px solid var(--red);
+  background:#fff7ef;
+  color:#422c24;
+  text-align:left;
+  padding:18px 22px 21px;
+}
+.sim-tool h3{color:var(--red);font-size:29px;margin:0 0 15px}
+.sim-tool dl{display:grid;grid-template-columns:1fr 1fr 1fr;margin:0;font-size:15px;line-height:1.4}
+.sim-tool dl div{padding-right:16px}
+.sim-tool dl div+div{border-left:1px solid #dbbbad;padding-left:16px}
+.sim-tool dl div:last-child{padding-right:0}
+.sim-tool dt{font-weight:bold;margin-bottom:4px}
+.sim-tool dd{margin:0}
+.capture-path{
+  position:relative;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:108px 88px;
+}
+.pipeline .normal{display:block;margin-top:15px;color:var(--dim)}
+.station{
+  grid-row:2;
+  position:relative;
+  display:grid;
+  align-content:center;
+  justify-items:center;
+  gap:6px;
+  margin:0 var(--gap);
+  border:1px solid #bcb8ad;
+  background:var(--paper);
+}
+.station svg{width:40px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+.station.next:after,.wire:after{
+  content:"";position:absolute;width:7px;height:7px;
+  border:solid currentColor;border-width:1.5px 1.5px 0 0;
+}
+.station.next:before{
+  content:"";position:absolute;left:calc(100% + 1px);top:50%;
+  width:calc(2 * var(--gap));border-top:1.5px solid;
+}
+.station.next:after{top:calc(50% - 4px);left:calc(100% + 2 * var(--gap) - 8px);transform:rotate(45deg)}
+.wire{position:absolute;top:0;height:108px;border-left:2px solid;color:var(--red);font-size:14px}
+.wire span{position:absolute;top:50%;left:-1px;transform:translate(-50%,-50%);background:var(--ground);padding:4px;white-space:nowrap}
+.wire:after{bottom:2px;left:-5px;transform:rotate(135deg)}
+.init{left:25%}
+.feed{left:75%}
+.tap{left:56%;width:10.66667%;height:82px;border-bottom:2px solid}
+.tap:after{top:2px;transform:rotate(-45deg)}
+.tap i{position:absolute;top:100%;right:-1px;height:72px;border-right:2px solid}
+.tap i:after{content:"";position:absolute;bottom:-4px;right:-5.5px;width:9px;height:9px;border-radius:50%;background:currentColor}
+@media(max-width:840px){
+  .pipeline{--gap:10px;font-size:14px;padding:12px}
+  .sim-tool{padding:15px}
+  .sim-tool dl{font-size:14px}
+}
+@media(max-width:760px){
+  .sim-tool h3{font-size:25px;margin-bottom:8px}
+  .sim-tool dl{display:block}
+  .sim-tool dl div,.sim-tool dl div+div{border:0;padding:5px 0}
+  .sim-tool dt,.sim-tool dd{display:inline}
+  .sim-tool dt{margin-right:4px}
+  .capture-path{grid-template-columns:22% 36% 42%;grid-template-rows:repeat(6,86px);padding-top:10px}
+  .station{grid-column:2;grid-row:auto;margin:var(--gap) 0;gap:3px}
+  .station.next:before{left:50%;top:calc(100% + 1px);width:0;height:calc(2 * var(--gap));border-left:1.5px solid}
+  .station.next:after{top:calc(100% + 2 * var(--gap) - 8px);left:calc(50% - 4px);transform:rotate(135deg)}
+  .station svg{height:24px}
+  .wire{font-size:12px;border-bottom:2px solid}
+  .init{left:10%;width:12%;height:139px}
+  .init:after{left:auto;right:1px;bottom:-5px;transform:rotate(45deg)}
+  .feed{left:58%;width:33%;height:397px;border-left:0;border-right:2px solid}
+  .feed span{left:100%;top:72%}
+  .feed:after{left:1px;bottom:-5px;transform:rotate(-135deg)}
+  .tap{left:40%;width:33%;height:354px;border-left:0;border-right:2px solid}
+  .tap span{left:100%;top:35%}
+  .tap:after{left:auto;right:-5px}
+  .tap i{height:0;top:auto;bottom:-1px;left:0;right:auto}
+  .wire span{padding:5px 1px}
+}
+.story .examples{max-width:640px;margin:25px auto;padding-left:1.25em;font-size:19px}
+.examples li+li{margin-top:12px}
+.examples li::marker{color:var(--red)}
+</style></head>
+<body id="top">
+<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav><a href="index.html#work">Work</a><a href="index.html#creative">Film</a><a href="photography.html">Photography</a><a href="index.html#about">About</a></nav></header>
+<main>
+<article class="story">
+<a href="index.html#work">← Selected work</a>
+<h1>On-Device Camera Simulation</h1>
+<small>Camera systems engineering · Motorola</small>
+<p class="lead">At Motorola, I helped build a simulator that lets camera engineers capture a scene once and test different tuning files and algorithms on the phone.</p>
+<h2>Where tuning comes in</h2>
+<p>The sensor records light. The image signal processor (ISP) turns those readings into a photo. A tuning file tells the ISP how to handle color, contrast and fine detail.</p>
+<figure><img src="sensor.svg" width="800" height="420" alt="The same RAW capture produces a warm, neutral or cool photo depending on the tuning file."><figcaption>Three tuning files change the white balance of the same capture.</figcaption></figure>
+
+<h2>How we replay a capture</h2>
+<p>In a normal capture, the camera app sends a request through the camera framework to the hardware abstraction layer (HAL). The HAL starts the sensor capture, then starts the ISP to process the RAW frame into a photo.</p>
+<figure>
+<div id="replay" class="pipeline" role="img" aria-label="The simulation tool stores captures on a PC, queues tests and collects results. Normal capture runs from the camera app through the framework and HAL to the sensor, ISP and photo. The tool copies the RAW frame between the sensor and ISP. For replay, the launcher starts the same camera framework in offline mode. The saved frame replaces the sensor input to the ISP.">
+<div class="sim-tool">
+<h3>Simulation tool</h3>
+<dl>
+<div><dt>Offline launcher</dt> <dd>Start the phone’s camera framework in offline mode.</dd></div>
+<div><dt>Capture storage</dt> <dd>Save RAW frames on the PC and match each frame to its camera settings.</dd></div>
+<div><dt>Batch replay</dt> <dd>Edit tuning files, run tests on the phone and compare the results.</dd></div>
+</dl>
+</div>
+<div class="capture-path">
+<div class="station app next">Camera app</div>
+<div class="station framework next">Camera<br>framework</div>
+<div class="station hal next">HAL</div>
+<div class="station sensor next"><svg viewBox="0 0 44 34"><rect x="4" y="3" width="36" height="28" rx="2"/><path d="M10 8h24v18H10zM16 8v18m6-18v18m6-18v18M10 14h24m-24 6h24"/></svg>Sensor</div>
+<div class="station isp next"><svg viewBox="0 0 44 34"><rect x="9" y="4" width="26" height="26" rx="2"/><rect x="15" y="10" width="14" height="14"/><path d="M15 0v4m7-4v4m7-4v4M15 30v4m7-4v4m7-4v4M5 10h4m-4 7h4m-4 7h4M35 10h4m-4 7h4m-4 7h4"/></svg>ISP</div>
+<div class="station photo"><svg viewBox="0 0 44 34"><rect x="2" y="3" width="40" height="28" rx="2" fill="#bed9df"/><circle cx="31" cy="11" r="4" fill="#e9713e" stroke="none"/><path d="M2 27 15 11 27 24 34 19 42 25V30H2Z" fill="#678798"/></svg>Photo</div>
+<div class="wire init"><span>Offline<br>start</span></div>
+<div class="wire tap"><span>Copy RAW<br>+ settings</span><i></i></div>
+<div class="wire feed"><span>Replay<br>saved RAW</span></div>
+</div>
+<small class="normal">Live camera capture</small>
+</div>
+<figcaption>Single-frame replay uses the same camera framework as live capture. The orange arrows show where we save and replay the RAW frame.</figcaption>
+</figure>
+<p><strong>Capture.</strong> We modified the camera framework to ask the HAL for a copy of the RAW frame just before it reaches the ISP. The desktop tool saves that frame and its capture settings together as a dump.</p>
+<p><strong>Offline replay.</strong> The desktop tool sends the dump and updated tuning file to the phone. Our launcher starts the same camera framework in offline mode. The framework reinitializes the HAL and ISP and uses the saved frame in place of live sensor data.</p>
+<p>The tricky part is recreating the camera settings for each frame. Even in a short burst, exposure can change from one frame to the next. The simulator matches each frame to its settings using timestamps and frame IDs, checks for missing data and rebuilds the ISP settings for the original sensor mode. Engineers can then change just the setting they want to test.</p>
+
+<h2 id="tests">Example tasks</h2>
+<ul class="examples">
+<li>Adjust white balance to remove a yellow cast from an indoor photo.</li>
+<li>Compare two HDR settings on the same burst to see which keeps more detail inside the room and outside the window.</li>
+<li>Test a new noise reduction algorithm on saved frames to see how much fine texture it preserves.</li>
+</ul>
+<h2>Comparing the results</h2>
+<p>Two photos of the same scene will have different patterns of sensor noise. Replay keeps even that pattern fixed. In this animation, only the noise reduction setting changes, so you can see which details disappear along with the grain.</p>
+<figure><video controls playsinline preload="metadata" src="pipeline.mp4" poster="pipeline.jpg" aria-label="Concept animation comparing two noise reduction settings on the same capture"></video><figcaption>Concept animation of two simulated outputs from one capture.</figcaption></figure>
+
+<h2>What I worked on</h2>
+<p>I built the desktop interface for selecting captures, changing settings and running batches. I also automated phone setup, file transfers and result collection across different devices.</p>
+<p>On Android, I worked on the camera framework and native C++ code that matches frames to their settings and rebuilds the ISP configuration. For features like HDR, I helped connect the simulator to the camera app so it could process a saved burst as a group.</p>
+<a href="calibration.html">Next · Camera Calibration Tools →</a>
+</article></main>
+<footer id="contact"><a href="mailto:shinelandwu@gmail.com">shinelandwu@gmail.com ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
