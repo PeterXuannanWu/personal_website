@@ -6,22 +6,42 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav><a href="index.html#work">Work</a><a href="index.html#creative">Film</a><a href="photography.html">Photography</a><a href="index.html#about">About</a></nav></header>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav aria-label="Main">
+<a href="index.html#technical">Engineering</a>
+<a href="index.html#creative">Film</a>
+<a href="photography.html">Photography</a>
+<a href="index.html#resume">Experience</a>
+<a href="Peter_Wu_Resume.pdf">Résumé ↗</a>
+</nav></header>
 <main>
-<article class="story">
-<a href="index.html#work">← Technical Projects</a>
-<h1>Moto Photo Director</h1><small>Voice &amp; vision · Motorola hackathon</small>
-<p class="lead">“How should I pose?” Photo Director answers out loud. You can try its suggestion, ask for another or say, “Take the photo.”</p>
-
-<p>At Motorola’s Chicago hackathon, I led the team that built Moto Photo Director. We wanted the person in front of the lens to have as much say as the person holding the phone. Either can talk to the camera throughout the shot.</p>
-<p>I built the voice input and designed the software that follows the conversation. With each request, Photo Director combines <strong>audio</strong> from the conversation, the <strong>live preview</strong> of the scene and <strong>capture metadata</strong> describing the camera’s current settings.</p>
-<p>That context helps it decide what to do next. It can talk you through a change in pose or framing, adjust the camera settings for you or capture the shot. You can respond to its advice and keep refining the shot together.</p>
-<p>Our prototype won Best of Show and Best Design at the internal hackathon.</p>
-<details id="demos"><summary>Photography demos · Portrait and tabletop</summary>
-<figure><video controls playsinline preload="none" src="posing.mp4" poster="posing.jpg" aria-label="Portrait direction demo"></video><figcaption>Portrait direction demo</figcaption></figure>
-<figure><video controls playsinline preload="none" src="tabletop.mp4" poster="tabletop.jpg" aria-label="Tabletop composition demo"></video><figcaption>The assistant suggests what to move around the plate.</figcaption></figure>
-</details>
-<a href="pipeline.html">Next · Camera Pipeline Simulator →</a>
+<article class="story director">
+<a href="index.html#technical">← Technical projects</a>
+<h1>Moto Photo Director</h1>
+<small>Motorola · Chicago hackathon · 2026</small>
+<p class="lead">“How should I pose?” Ask from either side of the camera and the phone talks you through the shot.</p>
+<p>I led a team of three and built the voice input and multimodal agent. It combines what you say with what the camera sees, so it can suggest a change, wait while you move or take the photo.</p>
+<p><strong>Best of Show &amp; Best Design</strong> · Motorola’s internal hackathon</p>
+<h2 id="demos">Two shots, two conversations</h2>
+<div class="pair">
+<figure><video controls playsinline preload="none" src="posing.mp4" poster="posing.jpg" aria-label="Portrait direction demo"></video><figcaption>Portrait · Move toward the green wall so the bright logo clears your shoulder.</figcaption></figure>
+<figure><video controls playsinline preload="none" src="tabletop.mp4" poster="tabletop.jpg" aria-label="Tabletop composition demo"></video><figcaption>Tabletop · Clear the pens from the frame to draw attention to the plate.</figcaption></figure>
+</div>
+<h2>How it works</h2>
+<p>The challenge was knowing when to speak and when to wait. A person stepping sideways needs a moment to move before the camera checks the framing again.</p>
+<ol class="flow">
+<li><strong>Listen</strong>Voice recognition turns a spoken request into text and adds it to the conversation.</li>
+<li><strong>Read the frame</strong>The agent checks the live preview and camera settings against that request and earlier feedback.</li>
+<li><strong>Respond</strong>It can speak a suggestion, adjust a setting, wait for another frame or trigger the shutter.</li>
+</ol>
+<p>In the portrait demo, the white graphic overlaps the subject’s shoulder. After suggesting a step to the side, the agent can check the next frame against the same goal. The subject can also ask for a different pose without starting over.</p>
+<h2 id="hackathon">At the Chicago hackathon</h2>
+<div class="pair gallery-grid">
+<a href="hackathon-team.webp"><img loading="lazy" width="1600" height="1058" src="hackathon-team.webp" alt="Two teammates laughing together over their laptops"></a>
+<a href="hackathon-glasses.webp"><img loading="lazy" width="1600" height="1058" src="hackathon-glasses.webp" alt="A hackathon participant adjusting his glasses while holding a phone"></a>
+<a href="hackathon-laptop.webp"><img loading="lazy" width="1600" height="1058" src="hackathon-laptop.webp" alt="A teammate working behind a laptop covered in phone stickers"></a>
+<a href="hackathon-review.webp"><img loading="lazy" width="1600" height="1058" src="hackathon-review.webp" alt="Two teammates reviewing a laptop screen together"></a>
+</div>
+<a href="pipeline.html">Next · On-Device Camera Simulation →</a>
 </article></main>
 <footer id="contact"><a href="mailto:shinelandwu@gmail.com">shinelandwu@gmail.com ↗</a><a href="#top">Back to top ↑</a></footer>
 </body></html>

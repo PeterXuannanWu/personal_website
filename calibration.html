@@ -6,11 +6,17 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav><a href="index.html#work">Work</a><a href="index.html#creative">Film</a><a href="photography.html">Photography</a><a href="index.html#about">About</a></nav></header>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav aria-label="Main">
+<a href="index.html#technical">Engineering</a>
+<a href="index.html#creative">Film</a>
+<a href="photography.html">Photography</a>
+<a href="index.html#resume">Experience</a>
+<a href="Peter_Wu_Resume.pdf">Résumé ↗</a>
+</nav></header>
 <main>
 <article class="story">
-<a href="index.html#work">← Technical Projects</a>
-<h1>Camera Color Tuning Tools</h1><small>Color science · Motorola</small>
+<a href="index.html#technical">← Technical projects</a>
+<h1>Camera Color Tuning Tools</h1><small>Motorola · Camera tools developer · 2025–26</small>
 <p class="lead">I built two desktop tools for Motorola’s camera tuning pipeline. The <a href="#ccm">CCM Tool</a> matches the camera’s overall color response to a reference. The <a href="#lut">2D LUT Tool</a> lets engineers refine individual color ranges, like the oranges in a sunset.</p>
 <p>Each tool targets a different block in the camera’s image signal processor (ISP). I built both with Python, PyQt5 and NumPy so engineers could preview changes on a desktop before testing them on a phone.</p>
 <h2 id="ccm">CCM Tool</h2>

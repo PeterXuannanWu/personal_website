@@ -6,71 +6,123 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body id="top">
-<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav><a href="index.html#work">Work</a><a href="index.html#creative">Film</a><a href="#photography">Photography</a><a href="index.html#about">About</a></nav></header>
-<main><section id="about" class="intro">
-<div><div class="identity"><img src="headshot-web.jpg" alt="Peter Wu smiling at a table" width="1080" height="714"><h1>Xuannan <em>(Peter)</em>&nbsp;Wu</h1></div>
-<p>I’m a camera software engineer at Motorola Mobility and a filmmaker. I studied computer science and film at Cornell.</p>
-<p>On set, I decide where the camera belongs and what to leave outside the frame. At Motorola, I work on what happens inside the camera. I want to give people more say in how a picture turns out.</p>
-<p>In Malte Jung’s Human-Robot Interaction Lab, I explored how the way we film a robot shapes the personality we see in it.</p>
-<p>I live in Evanston, Illinois, and speak English and Chinese.</p>
-<div class="links"><a href="mailto:shinelandwu@gmail.com">Email ↗</a><a href="Peter_Wu_Resume.pdf">Résumé (PDF) ↗</a><a href="#resume">Experience ↓</a></div></div>
-<figure>
-<video controls playsinline preload="none" src="personal.mp4" poster="intro-poster.jpg" aria-label="Peter Wu introduces himself"></video>
-<figcaption>Watch my introduction</figcaption>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><defs><path id="blade" d="M5 9 A19 19 0 0 1 20 1 L29 16 H23 L19 9Z"/></defs><use href="#blade" transform="rotate(0 20 20)"/><use href="#blade" transform="rotate(60 20 20)"/><use href="#blade" transform="rotate(120 20 20)"/><use href="#blade" transform="rotate(180 20 20)"/><use href="#blade" transform="rotate(240 20 20)"/><use href="#blade" transform="rotate(300 20 20)"/></svg>Peter Wu</a><nav aria-label="Main">
+<a href="index.html#technical">Engineering</a>
+<a href="index.html#creative">Film</a>
+<a href="photography.html">Photography</a>
+<a href="index.html#resume">Experience</a>
+<a href="Peter_Wu_Resume.pdf">Résumé ↗</a>
+</nav></header>
+<main>
+<section id="about" class="intro">
+<div>
+  <div class="identity">
+    <img src="headshot-web.jpg" alt="Peter Wu" width="1080" height="714">
+    <div>
+      <h1>Xuannan (Peter) Wu</h1>
+      <div class="role">Camera Software Engineer &amp; Filmmaker</div>
+      <div class="tagline">I build cameras that listen.</div>
+    </div>
+  </div>
+  <small>About me</small>
+  <p>I studied film and computer science at Cornell. At Motorola, I build phone cameras that help people frame the shot they have in mind.</p>
+  <div class="links"><a class="primary" href="#work">Selected work ↓</a><a href="mailto:shinelandwu@gmail.com">Email ↗</a></div>
+</div>
+<figure id="intro">
+  <div class="player">
+    <video controls playsinline preload="none" src="personal.mp4" poster="intro-poster.jpg" aria-label="Peter Wu introduces himself"></video>
+    <button hidden aria-label="Play my introduction"></button>
+  </div>
+  <figcaption><span>Watch my introduction · 2:03</span><a href="#intro" id="share">Copy link</a></figcaption>
 </figure>
 </section>
-<section id="work"><h2>Technical Projects</h2>
-<article class="project">
-<figure><a href="photo-director.html"><img src="photo-director.svg" width="800" height="420" alt="Photo Director uses audio, the live preview and capture metadata to offer spoken suggestions, change settings or take a photo."></a></figure>
-<div><small>01 &nbsp; / &nbsp; Voice &amp; vision · Motorola hackathon</small>
-<h3><a href="photo-director.html">Moto Photo Director</a></h3>
-<p>Ask Photo Director how to frame a shot. It talks you through adjustments and listens to your follow-up requests. It uses your voice, the live preview and capture metadata to suggest changes, adjust camera settings or take the photo.</p><a class="more" href="photo-director.html">View project →</a></div>
+<section id="work">
+<div class="work-heading">
+  <h2>Selected work</h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <a href="#work">Featured</a>
+    <a href="#technical" id="technical">Key Technical</a>
+    <a href="#creative" id="creative">Key Film &amp; Photography</a>
+    <a href="#other" id="other">Other work</a>
+  </div>
+</div>
+<div class="projects">
+<article class="project lead-project" data-group="technical" data-featured>
+  <div class="loop">
+    <video class="preview" controls muted loop playsinline preload="none" src="director-preview.mp4" poster="director.jpg" aria-label="Preview the portrait framing advice"></video>
+    <button hidden type="button"></button>
+  </div>
+  <div>
+    <small>Motorola hackathon · 2026</small>
+    <h3><a href="photo-director.html">Moto Photo Director</a></h3>
+    <p>I built a voice assistant that uses a vision-language model to suggest poses and framing as you line up a shot.</p>
+    <div class="credit">Team lead · Voice input &amp; multimodal AI</div>
+    <a class="more" href="photo-director.html">View project →</a>
+  </div>
 </article>
-<article class="project">
-<figure><a href="pipeline.html"><img src="sensor.svg" width="800" height="420" alt="One RAW capture processed with warm, neutral and cool tuning files."></a></figure>
-<div><small>02 &nbsp; / &nbsp; Computational imaging · Motorola</small>
-<h3><a href="pipeline.html">On-Device Camera Simulation</a></h3>
-<p>I helped build a tool that lets engineers test different camera settings on the same capture, right on the phone.</p><a class="more" href="pipeline.html">View project →</a></div>
+<article class="project" data-group="technical" data-featured>
+  <div class="loop">
+    <video class="preview" controls muted loop playsinline preload="none" src="pipeline.mp4" poster="pipeline.jpg" aria-label="Preview two noise reduction settings on the same capture"></video>
+    <button hidden type="button"></button>
+  </div>
+  <div>
+    <small>Motorola · ODS · 2025–26</small>
+    <h3><a href="pipeline.html">On-Device Camera Simulation</a></h3>
+    <p>I built tools that let engineers replay one RAW capture on a phone to see exactly what each camera setting changes.</p>
+    <div class="credit">Software engineer · Python &amp; Android C++</div>
+    <a class="more" href="pipeline.html">View project →</a>
+  </div>
 </article>
-<article class="project">
-<figure><a href="calibration.png"><img src="calibration.png" alt="Tuning Tool showing RAW ColorChecker samples and RGB measurements"></a><figcaption><a href="calibration.png">Open full screenshot ↗</a></figcaption></figure>
-<div><small>03 &nbsp; / &nbsp; Color science · Motorola</small>
-<h3><a href="calibration.html">Camera Color Tuning Tools</a></h3>
-<p>I built two tools for the camera tuning pipeline. The <a href="calibration.html#ccm">CCM Tool</a> matches overall color to a reference. The <a href="calibration.html#lut">2D LUT Tool</a> fine-tunes specific colors, from sunset oranges to foliage greens.</p><a class="more" href="calibration.html">View project →</a></div>
+<article class="project" data-group="creative" data-featured>
+  <a class="cover cinema" href="https://youtu.be/P5E4S3lWXL4"><img src="P5E4S3lWXL4.jpg" alt="Watch The Tiny Explorer on YouTube"></a>
+  <div>
+    <small>Cornell · Short film · 2023</small>
+    <h3><a href="tiny-explorer.html">The Tiny Explorer</a></h3>
+    <p>I filmed Cornell from a tiny robot’s eye level, just inches off the ground, to make familiar hallways feel enormous.</p>
+    <div class="credit">Director of photography</div>
+    <a class="more" href="tiny-explorer.html">View film &amp; notes →</a>
+  </div>
 </article>
-</section>
-<section id="creative"><h2>Film &amp; Photography</h2>
-<article class="project">
-<figure><a href="https://youtu.be/P5E4S3lWXL4?is=LZIOIh4Ql87eK2YN"><img loading="lazy" src="P5E4S3lWXL4.jpg" alt="Watch The Tiny Explorer on YouTube"></a></figure>
-<div><small>01 &nbsp; / &nbsp; Short film · 2023</small>
-<h3><a href="https://youtu.be/P5E4S3lWXL4?is=LZIOIh4Ql87eK2YN">The Tiny Explorer</a></h3>
-<p><strong>Director of Photography (DP)</strong></p>
-<p>I framed Cornell from a small robot’s point of view, just inches above the ground. I made the film with Waki Kamino and Nhan Tran.</p>
-<a class="more" href="https://youtu.be/P5E4S3lWXL4?is=LZIOIh4Ql87eK2YN">Watch on YouTube ↗</a></div>
+<article class="project" data-group="technical">
+  <a class="cover" href="calibration.html"><img src="calibration.png" alt="ColorChecker samples and measured RGB values"></a>
+  <div>
+    <small>Motorola · 2025–26</small>
+    <h3><a href="calibration.html">Camera Color Tuning Tools</a></h3>
+    <p>I built two desktop tools to match a camera’s colors to a reference and fine-tune individual hues.</p>
+    <div class="credit">Tools developer · Python &amp; PyQt</div>
+    <a class="more" href="calibration.html">Try the interactive demos →</a>
+  </div>
 </article>
-<article class="project">
-<figure><a href="https://www.youtube.com/watch?v=A8aH51z0xZs"><img loading="lazy" src="A8aH51z0xZs.jpg" alt="Watch Silence on YouTube"></a></figure>
-<div><small>02 &nbsp; / &nbsp; Musical short · 2024</small>
-<h3><a href="https://www.youtube.com/watch?v=A8aH51z0xZs">Silence</a></h3>
-<p><strong>First Assistant Director (1st AD)</strong></p>
-<p>I ran the set for this musical short at Cornell. I oversaw every department, helped plan shots, and managed the shooting schedule from the first setup to wrap.</p>
-<a class="more" href="https://www.youtube.com/watch?v=A8aH51z0xZs">Watch on YouTube ↗</a></div>
+<article class="project" data-group="creative">
+  <a class="cover cinema" href="https://youtu.be/A8aH51z0xZs"><img src="A8aH51z0xZs.jpg" alt="Watch Silence on YouTube"></a>
+  <div>
+    <small>Cornell · Musical short · 2024</small>
+    <h3><a href="https://youtu.be/A8aH51z0xZs">Silence</a></h3>
+    <p>I planned shots with the director and cinematographer and coordinated the crew and shooting schedule on set.</p>
+    <div class="credit">First assistant director</div>
+    <a class="more" href="https://youtu.be/A8aH51z0xZs">Watch on YouTube ↗</a>
+  </div>
 </article>
-<article class="project" id="photography">
-<figure><a href="photography.html"><img loading="lazy" src="photos/1.jpg" alt="Moonrise above snow-covered trees"></a></figure>
-<div><small>03 &nbsp; / &nbsp; Still images</small>
-<h3><a href="photography.html">Photography</a></h3>
-<p>Seven photographs, from a moonrise over snow-covered trees to the last light on a busy street.</p>
-<a class="more" href="photography.html">View photographs →</a></div>
+<article class="project" id="photography" data-group="creative">
+  <a class="cover" href="photography.html"><img loading="lazy" src="photos/1.jpg" alt="Moonrise above snow-covered trees"></a>
+  <div>
+    <small>Personal collection · Ongoing</small>
+    <h3><a href="photography.html">Photography</a></h3>
+    <p>In these seven photographs, I used windows, branches and arches to frame everyday scenes.</p>
+    <div class="credit">Photographer</div>
+    <a class="more" href="photography.html">View photographs →</a>
+  </div>
 </article>
-</section>
-<section id="other"><h2>Other Work</h2>
-<div class="other-grid">
+</div>
+<div class="other-grid" data-group="other">
+
 <details class="tile agent-demo camera-preview">
 <summary>
 <img src="detection.jpg" alt="">
-<small>Computer vision · Motorola · 2025</small>
+<small>Computer vision · 2025</small>
 <span class="tile-title">Intelligent Viewfinder</span>
+<span class="brief">I trained and integrated a detector that labels objects in the live camera preview in about 50 ms per frame.</span>
+<span class="credit">Computer vision engineer</span>
 </summary>
 <div class="tile-info">
 <div class="preview-design">
@@ -92,8 +144,10 @@
 <details class="tile agent-demo smart-attention">
 <summary>
 <img src="attention.svg" alt="A cue draws a cat’s gaze toward the camera before capture">
-<small>Camera concept · Motorola · 2025</small>
+<small>Camera concept · 2025</small>
 <span class="tile-title">Smart Attention System</span>
+<span class="brief">Our team designed a camera that catches a pet’s attention and times the shutter for eye contact.</span>
+<span class="credit">Co-designer</span>
 </summary>
 <div class="tile-info">
 <p>By the time you tap the shutter, a pet or baby may already be looking away. Our team pursued a patent for a camera system that draws the subject’s attention and times the shot for eye contact.</p>
@@ -157,51 +211,61 @@ The camera captures a short burst and ranks the photos by eye contact.
 <details class="tile agent-demo">
 <summary>
 <img loading="lazy" src="hackaway.jpg" alt="">
-<small>Wearables · Hackathon · 2026</small>
+<small>Wearables · 2026</small>
 <span class="tile-title">Smart Glasses Collision Alert</span>
+<span class="brief">Our prototype uses a feed from smart glasses to warn a distracted walker about nearby obstacles.</span>
+<span class="credit">Hackathon team member</span>
 </summary>
 <div class="tile-info">
 <video controls playsinline preload="none" poster="hackaway.jpg" src="hackaway-edited.mp4" aria-label="Smart glasses collision alert prototype demo"></video>
-<p>The prototype pairs smart glasses with a phone to warn people about obstacles while they walk and look at their screen. The phone estimates distance from the glasses’ camera feed and alerts the wearer with sound and an on-screen warning.</p>
+<p>The phone estimates the distance to obstacles in the glasses’ camera feed and issues both an audible warning and an on-screen alert.</p>
 <p>The prototype focuses on stationary obstacles, like walls and people standing in the way.</p>
 </div>
 </details>
 <details class="tile agent-demo">
 <summary>
 <img loading="lazy" src="editing-demo.jpg" alt="">
-<small>AI · 31-second concept demo · 2026</small>
+<small>AI photo editing · 2026</small>
 <span class="tile-title">Expert-Guided Photo Editing</span>
+<span class="brief">I built a photo editor that explains why it changes the light, color and shadows in a scene.</span>
+<span class="credit">Prototype developer</span>
 </summary>
 <div class="tile-info">
 <video controls playsinline preload="none" poster="editing-demo.jpg" src="editing-demo.mp4" aria-label="Concept demo of the agent warming a sunset while keeping street shadows cool"></video>
-<p>I built this prototype to explore how a photo editor can explain its choices. In this concept demo, each expert gets a specific prompt, identifies a clue in the photo and explains its decision. The light and tone expert brings out the cars, the color expert warms the frame slightly, and the split-tone expert adds amber to the sky and blue to the shaded street.</p>
+<p>Each agent looks for a specific clue in the photo and explains its decision. The light and tone expert brings out the cars, the color expert warms the frame slightly, and the split-tone expert adds amber to the sky and blue to the shaded street.</p>
 <a class="more" href="https://github.com/PeterXuannanWu/photo_editing_agent">Explore the code ↗</a></div>
 </details>
 <details class="tile">
 <summary>
 <img class="game-title" loading="lazy" src="death-of-a-deal.png" alt="">
-<small>Game development · Cornell · 2024</small>
+<small>Cornell · 2024</small>
 <span class="tile-title"><cite>Death of a Deal</cite></span>
+<span class="brief">I built menu controls and added music to a platformer where a statue tries to scare off a buyer.</span>
+<span class="credit">Game developer</span>
 </summary>
 <div class="tile-info"><p>In our platformer, you play a statue trying to scare off a buyer without being caught moving. I built menu controls, fixed the camera at the end of the game and added music across levels.</p>
 <a class="more" href="https://github.com/zachseidner1/death-of-a-deal">Explore the code ↗</a></div>
 </details>
-<details class="tile">
+<details class="tile film-tile">
 <summary>
 <img loading="lazy" src="702895814.jpg" alt="">
-<small>Short film · Emory · 2022</small>
+<small>Emory · 2022</small>
 <span class="tile-title"><cite>The Departure at 6:30 PM</cite></span>
+<span class="brief">I made this short for my first-year final project at Emory.</span>
+<span class="credit">Filmmaker</span>
 </summary>
-<div class="tile-info"><p>I made this short as the final project of my first year at Emory University.</p>
+<div class="tile-info">
 <a class="more" href="https://vimeo.com/702895814">Watch on Vimeo ↗</a></div>
 </details>
-<details class="tile">
+<details class="tile film-tile">
 <summary>
 <img loading="lazy" src="692419393.jpg" alt="">
-<small>Film · Filmmaker statement · 2022</small>
+<small>Film · 2022</small>
 <span class="tile-title"><cite>Capturing the Moment</cite></span>
+<span class="brief">I used a short film to show what makes me reach for a camera.</span>
+<span class="credit">Filmmaker</span>
 </summary>
-<div class="tile-info"><p>I made this film to put my approach to filmmaking into words and images. The ideas in it still guide what I look for behind the camera.</p>
+<div class="tile-info"><p>The choices I describe here still guide how I frame a shot.</p>
 <a class="more" href="https://vimeo.com/692419393">Watch on Vimeo ↗</a></div>
 </details>
 <details class="tile" id="babee">
@@ -228,8 +292,10 @@ The camera captures a short burst and ranks the photos by eye contact.
 <circle cx="128" cy="165" r="3"/><circle cx="354" cy="79" r="3"/>
 </g>
 </svg>
-<small>Motorola · Internal hackathon 2025</small>
+<small>Motorola hackathon · 2025</small>
 <span class="tile-title">Babee — AI Baby Monitor</span>
+<span class="brief">I built an agent mockup that decides when a baby monitor should alert a parent.</span>
+<span class="credit">AI prototype developer</span>
 </summary>
 <div class="tile-info">
 <video controls playsinline preload="none" poster="babee-demo.jpg" src="babee-demo.mp4" aria-label="Babee concept demo showing camera scenes, agent responses and watch and speaker examples"></video>
@@ -250,13 +316,16 @@ The camera captures a short burst and ranks the photos by eye contact.
 </details>
 </div></section>
 <section id="resume"><h2>Experience &amp; education</h2>
+<div class="row"><time>Based in Evanston, IL</time><span>English &amp; Chinese · <a href="Peter_Wu_Resume.pdf">Download résumé (PDF) ↗</a></span></div>
 <div class="row"><time>Jan 2025 – Present</time><span>Motorola Mobility · Software Engineer</span></div>
 <div class="row"><time>Jun – Aug 2024</time><span>Motorola Mobility · System Tool Developer Intern</span></div>
+<div class="row"><time>2024</time><span>Cornell · In Malte Jung’s Human-Robot Interaction Lab, I studied how shot choices shape the personality viewers see in a robot.</span></div>
 <div class="row"><time>Jan – Dec 2024</time><span>Cornell · Machine Learning Teaching Assistant</span></div>
 <div class="row"><time>Jun 2023 – May 2024</time><span>Lenovo · Data Analytics &amp; Automation Intern / Co-op</span></div>
 <div class="row"><time>Aug 2022 – Dec 2024</time><span>Cornell University · B.A. in Computer Science · Film minor</span></div></section></main>
 <footer id="contact"><a href="mailto:shinelandwu@gmail.com">shinelandwu@gmail.com ↗</a><a href="#top">Back to top ↑</a></footer>
 
+<script src="portfolio.js"></script>
 <script>
 const scenePicker = document.querySelector('#babee-scene');
 function showBabeeScene() {
