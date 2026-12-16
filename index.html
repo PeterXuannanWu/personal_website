@@ -20,20 +20,18 @@
     <img src="headshot-web.jpg" alt="Peter Wu" width="1080" height="714">
     <div>
       <h1>Xuannan (Peter) Wu</h1>
-      <div class="role">Camera Software Engineer &amp; Filmmaker</div>
-      <div class="tagline">I build cameras that listen.</div>
+      <div class="role">Camera software engineer &amp; filmmaker</div>
     </div>
   </div>
-  <small>About me</small>
-  <p>I studied film and computer science at Cornell. At Motorola, I build phone cameras that help people frame the shot they have in mind.</p>
-  <div class="links"><a class="primary" href="#work">Selected work ↓</a><a href="mailto:shinelandwu@gmail.com">Email ↗</a></div>
+  <p><span class="tagline">I build cameras that listen.</span>I studied film and computer science at Cornell. At Motorola, I build camera tools that help people frame the shot they have in mind.</p>
+  <div class="links"><a href="#work">Selected work ↓</a><a href="mailto:shinelandwu@gmail.com">Email ↗</a></div>
 </div>
 <figure id="intro">
   <div class="player">
     <video controls playsinline preload="none" src="personal.mp4" poster="intro-poster.jpg" aria-label="Peter Wu introduces himself"></video>
     <button hidden aria-label="Play my introduction"></button>
   </div>
-  <figcaption><span>Watch my introduction · 2:03</span><a href="#intro" id="share">Copy link</a></figcaption>
+  <figcaption><span>Introduction · 2:03</span><a href="#intro" id="share">Copy link</a></figcaption>
 </figure>
 </section>
 <section id="work">
@@ -143,7 +141,22 @@
 </details>
 <details class="tile agent-demo smart-attention">
 <summary>
-<img src="attention.svg" alt="A cue draws a cat’s gaze toward the camera before capture">
+<svg class="diagram" role="img" aria-label="A cue draws a cat’s gaze toward the camera before capture" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+<rect width="640" height="360" fill="#f1e7d5"/>
+<g fill="none" stroke="#292c2b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+<circle cx="108" cy="152" r="67" fill="#fffbef" stroke="none"/>
+<circle cx="108" cy="152" r="12" fill="#a33e28" stroke="none"/>
+<path stroke="#a33e28" d="M85 131q-16 21 0 42m46-42q16 21 0 42M72 120q-25 32 0 64m72-64q25 32 0 64"/>
+<path id="cat" fill="#dc9867" d="M266 155l5-61 31 24q18-5 36 0l31-24 5 61q10 57-54 57t-54-57Z"/>
+<path d="M297 151v10m46-10v10m-28 14h10l-5 5zM281 173l-27-5m27 17-26 6m104-18 27-5m-27 17 26 6"/>
+<path stroke="#a33e28" d="M195 152h38l-12-12m12 12-12 12m184-12h38l-12-12m12 12-12 12"/>
+<rect x="470" y="93" width="124" height="124" rx="18" fill="#fffbef"/>
+<use href="#cat" transform="translate(308 47) scale(.7)"/>
+<path fill="#a33e28" stroke="none" d="M588 52q2 27 27 29-25 2-27 29-3-27-27-29 24-2 27-29"/>
+</g>
+<g font-size="32" text-anchor="middle" fill="#292c2b">
+<text x="108" y="280">Cue</text><text x="320" y="280">Gaze</text><text x="532" y="280">Capture</text>
+</g></svg>
 <small>Camera concept · 2025</small>
 <span class="tile-title">Smart Attention System</span>
 <span class="brief">Our team designed a camera that catches a pet’s attention and times the shutter for eye contact.</span>

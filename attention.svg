@@ -11,6 +11,6 @@
 <use href="#cat" transform="translate(308 47) scale(.7)"/>
 <path fill="#a33e28" stroke="none" d="M588 52q2 27 27 29-25 2-27 29-3-27-27-29 24-2 27-29"/>
 </g>
-<g font-family="Georgia,serif" font-size="32" text-anchor="middle" fill="#292c2b">
+<g font-family="Lato,sans-serif" font-size="32" text-anchor="middle" fill="#292c2b">
 <text x="108" y="280">Cue</text><text x="320" y="280">Gaze</text><text x="532" y="280">Capture</text>
 </g></svg>
